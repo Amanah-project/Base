@@ -1,0 +1,11 @@
+{
+  "name": "twojnick/base",
+  "description": "News processing engine",
+  "type": "library",
+  "autoload": {
+    "psr-4": {
+      "Base\\": "src/"
+    }
+  },
+  "require": {}
+}
