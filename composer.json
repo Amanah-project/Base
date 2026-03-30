@@ -1,10 +1,10 @@
 {
-  "name": "twojnick/base",
-  "description": "News processing engine",
+  "name": "yourcorp/common",
+  "description": "Shared common package for YourCorp",
   "type": "library",
   "autoload": {
     "psr-4": {
-      "Base\\": "src/"
+      "Amanah\\Common\\": "src/"
     }
   },
   "require": {}
