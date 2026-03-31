@@ -35,4 +35,18 @@ class Article extends Model
     {
         return $query->whereNotNull('accepted_at');
     }
+
+    public function scopePending(Builder $query)
+    {
+        return $query->whereNull('accepted_at');
+    }
+
+    public function scopeWithStatus(Builder $query, string $status = 'all')
+    {
+        return match ($status) {
+            'accepted' => $query->accepted(),
+            'pending' => $query->pending(),
+            default => $query,
+        };
+    }
 }
