@@ -1,5 +1,5 @@
 {
-  "name": "Amanah/common",
+  "name": "amanah/common",
   "description": "Shared common package for Amanah",
   "type": "library",
   "autoload": {
