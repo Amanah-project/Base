@@ -1,6 +1,6 @@
 {
-  "name": "yourcorp/common",
-  "description": "Shared common package for YourCorp",
+  "name": "Amanah/common",
+  "description": "Shared common package for Amanah",
   "type": "library",
   "autoload": {
     "psr-4": {
