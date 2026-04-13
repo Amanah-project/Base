@@ -4,8 +4,15 @@
   "type": "library",
   "autoload": {
     "psr-4": {
-      "Amanah\\Common\\": "src/"
+      "Amanah\\Common\\": ["src/", "packages/common/src/"]
     }
   },
-  "require": {}
+  "require": {},
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Amanah\\Common\\Providers\\ApiJsonServiceProvider"
+      ]
+    }
+  }
 }
