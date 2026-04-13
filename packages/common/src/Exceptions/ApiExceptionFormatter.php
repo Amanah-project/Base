@@ -2,8 +2,6 @@
 
 namespace Amanah\Common\Exceptions;
 
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -15,46 +13,50 @@ use Throwable;
 class ApiExceptionFormatter
 {
 
-    public static function format(Throwable $e, Request $request): array
+    public static function format(Throwable $e): array
     {
         if ($e instanceof AuthenticationException) {
-            return self::unauthenticated($e, $request);
+            return self::unauthenticated($e);
         }
 
         if ($e instanceof AuthorizationException) {
-            return self::forbidden($e, $request);
+            return self::forbidden($e);
         }
 
         if ($e instanceof ValidationException) {
-            return self::validationFailed($e, $request);
+            return self::validationFailed($e);
         }
 
         if ($e instanceof NotFoundHttpException) {
-            return self::notFound($e, $request);
+            return self::notFound($e);
         }
 
         if ($e instanceof MethodNotAllowedHttpException) {
-            return self::methodNotAllowed($e, $request);
+            return self::methodNotAllowed($e);
         }
 
         if ($e instanceof HttpException) {
-            return self::httpException($e, $request);
+            return self::httpException($e);
         }
 
-        return self::serverError($e, $request);
+        return self::serverError($e);
     }
 
-    private static function unauthenticated(AuthenticationException $e, Request $request): array
+    private static function unauthenticated(AuthenticationException $e): array
     {
-        return ([['message' => $e->getMessage() ?: 'Unauthenticated.', 'status' => 401], 401]);
+        $payload = ['message' => $e->getMessage() ?: 'Unauthenticated.', 'status' => 401];
+
+        return [$payload, 401];
     }
 
-    private static function forbidden(AuthorizationException $e, Request $request): array
+    private static function forbidden(AuthorizationException $e): array
     {
-        return ([['message' => $e->getMessage() ?: 'Forbidden.', 'status' => 403], 403]);
+        $payload = ['message' => $e->getMessage() ?: 'Forbidden.', 'status' => 403];
+
+        return [$payload, 403];
     }
 
-    private static function validationFailed(ValidationException $e, Request $request): array
+    private static function validationFailed(ValidationException $e): array
     {
         $payload = [
             'message' => $e->getMessage() ?: 'Validation failed.',
@@ -62,25 +64,31 @@ class ApiExceptionFormatter
             'errors' => $e->errors(),
         ];
 
-        return ([$payload, 422]);
+        return [$payload, 422];
     }
 
-    private static function notFound(NotFoundHttpException $e, Request $request): array
+    private static function notFound(NotFoundHttpException $e): array
     {
-        return ([['message' => $e->getMessage() ?: 'Not Found.', 'status' => 404], 404]);
+        $payload = ['message' => $e->getMessage() ?: 'Not Found.', 'status' => 404];
+
+        return [$payload, 404];
     }
 
-    private static function methodNotAllowed(MethodNotAllowedHttpException $e, Request $request): array
+    private static function methodNotAllowed(MethodNotAllowedHttpException $e): array
     {
-        return ([['message' => $e->getMessage() ?: 'Method Not Allowed.', 'status' => 405], 405]);
+        $payload = ['message' => $e->getMessage() ?: 'Method Not Allowed.', 'status' => 405];
+
+        return [$payload, 405];
     }
 
-    private static function httpException(HttpException $e, Request $request): array
+    private static function httpException(HttpException $e): array
     {
-        return ([['message' => $e->getMessage() ?: 'Error.', 'status' => $e->getStatusCode()], $e->getStatusCode()]);
+        $payload = ['message' => $e->getMessage() ?: 'Error.', 'status' => $e->getStatusCode()];
+
+        return [$payload, $e->getStatusCode()];
     }
 
-    private static function serverError(Throwable $e, Request $request): array
+    private static function serverError(Throwable $e): array
     {
         $payload = ['message' => 'Server Error', 'status' => 500];
 
@@ -90,6 +98,6 @@ class ApiExceptionFormatter
             $payload['message'] = $e->getMessage();
         }
 
-        return ([$payload, 500]);
+        return [$payload, 500];
     }
 }

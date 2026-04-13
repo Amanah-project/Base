@@ -4,17 +4,12 @@ namespace Amanah\Common\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Http\JsonResponse;
 
 class ForceJson
 {
 
     public function handle(Request $request, Closure $next)
     {
-        if (! $request->is('api/*')) {
-            return $next($request);
-        }
-
         if (! $request->headers->has('accept')) {
             return $next($request);
         }
@@ -32,6 +27,10 @@ class ForceJson
 
             if ($mime === 'application/json' || str_ends_with($mime, '+json')) {
                 $allowed = true;
+                break;
+            }
+            if (str_starts_with($mime, 'application/') && ! str_ends_with($mime, '+json')) {
+                $allowed = false;
                 break;
             }
         }
