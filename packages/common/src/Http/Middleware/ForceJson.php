@@ -20,23 +20,12 @@ class ForceJson
             return $next($request);
         }
 
-        $allowed = false;
-
         foreach ($acceptable as $type) {
             $mime = trim(explode(';', $type, 2)[0]);
 
-            if ($mime === 'application/json' || str_ends_with($mime, '+json')) {
-                $allowed = true;
-                break;
+            if ($mime === 'application/json' || preg_match('#^application\/.+\+json$#', $mime)) {
+                return $next($request);
             }
-            if (str_starts_with($mime, 'application/') && ! str_ends_with($mime, '+json')) {
-                $allowed = false;
-                break;
-            }
-        }
-
-        if ($allowed) {
-            return $next($request);
         }
 
         $payload = [
