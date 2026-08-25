@@ -10,6 +10,15 @@ class ForceJson
 
     public function handle(Request $request, Closure $next)
     {
+        if ($request->is('api/*')) {
+            $request->headers->set('Accept', 'application/json');
+            return $next($request);
+        }
+
+        if ($request->expectsJson()) {
+            return $next($request);
+        }
+
         if (! $request->headers->has('accept')) {
             return $next($request);
         }
@@ -23,7 +32,7 @@ class ForceJson
         foreach ($acceptable as $type) {
             $mime = trim(explode(';', $type, 2)[0]);
 
-            if ($mime === 'application/json' || preg_match('#^application\/.+\+json$#', $mime)) {
+            if ($mime === 'application/json' || preg_match('#^application\/.+\+json$#', $mime) || $mime === '*/*') {
                 return $next($request);
             }
         }
