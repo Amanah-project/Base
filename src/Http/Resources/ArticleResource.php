@@ -11,6 +11,7 @@ class ArticleResource extends JsonResource
         return [
             'id' => $this->id,
             'title' => $this->title,
+            'load_text' => $this->load_text,
             'url' => $this->url,
             'type' => $this->type,
             'language' => $this->language,
